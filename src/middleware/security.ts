@@ -1,4 +1,4 @@
-import type { Request, Response, NextFunction } from 'express';
+﻿import type { Request, Response, NextFunction } from 'express';
 import crypto from 'node:crypto';
 import dns from 'node:dns/promises';
 import net from 'node:net';
@@ -17,7 +17,7 @@ export function securityHeaders(req: Request, res: Response, next: NextFunction)
       "default-src 'self'",
       "base-uri 'self'",
       "object-src 'none'",
-      "frame-ancestors 'self' https://aistudio.google.com https://*.google.com",
+      "frame-ancestors 'self'",
       "script-src 'self' 'unsafe-inline' https://apis.google.com https://challenges.cloudflare.com https://www.gstatic.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' data: https://fonts.gstatic.com",
@@ -493,4 +493,5 @@ export async function verifyTurnstileToken(token: string | undefined, remoteIp?:
     clearTimeout(timer);
   }
 }
+
 

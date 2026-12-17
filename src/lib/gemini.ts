@@ -1,4 +1,4 @@
-import { GoogleGenAI, Type } from '@google/genai';
+﻿import { GoogleGenAI, Type } from '@google/genai';
 import {
   retrieveLiveEvidenceBundle,
   type RetrievedSourceCandidate,
@@ -35,7 +35,7 @@ export function getAiClient(): GoogleGenAI {
     apiKey,
     httpOptions: {
       headers: {
-        'User-Agent': 'aistudio-build',
+        'User-Agent': 'truthlens-ai',
       },
     },
   });
@@ -53,7 +53,7 @@ export function getAudioAiClient(): GoogleGenAI {
       apiVersion: 'v1beta',
       httpOptions: {
         headers: {
-          'User-Agent': 'aistudio-build',
+          'User-Agent': 'truthlens-ai',
         },
       },
     });
@@ -397,7 +397,7 @@ function buildFallbackQueries(
 } {
   const clean = text.replace(/\s+/g, ' ').trim();
   const sentences = clean
-    .split(/(?<=[.!?।])\s+/u)
+    .split(/(?<=[.!?à¥¤])\s+/u)
     .map((s) => s.trim())
     .filter((s) => s.length >= 8)
     .slice(0, 4);
@@ -672,7 +672,7 @@ export async function runSearchGroundedVerification(params: {
       claims: [],
       evidence: [],
       explanation: {
-        plainVerdict: isMovieInquiry ? 'Scene / Film Inquiry' : 'Question Asked · No Factual Claim Asserted',
+        plainVerdict: isMovieInquiry ? 'Scene / Film Inquiry' : 'Question Asked Â· No Factual Claim Asserted',
         whyTrue: [],
         whyFalse: [],
         whySuspicious: [],
@@ -934,7 +934,7 @@ export async function runSearchGroundedVerification(params: {
           '3. Evaluate dates and context carefully: if true info is presented as recent when it is old, or lacks critical context, classify as "Misleading or missing context". Distinguish facts from opinions or speculation.',
           '4. Prefer higher credibilityTier sources ("official_primary" > "peer_reviewed" > "fact_checker" > "major_news" > "encyclopedic_reference" > "general_web"). Never trust a low-tier result blindly.',
           '5. If sources disagree, keep BOTH supporting and contradicting citations in evidence[] and explain the disagreement clearly.',
-          '6. CRITICAL ANTI-HALLUCINATION RULE: If Retrieved Sources is empty OR contains no genuinely relevant source directly addressing a claim, you MUST mark that claim "Insufficient evidence" (or "Unable to verify") — NEVER mark it "Supported" or "Contradicted" without cited external proof in evidence[].',
+          '6. CRITICAL ANTI-HALLUCINATION RULE: If Retrieved Sources is empty OR contains no genuinely relevant source directly addressing a claim, you MUST mark that claim "Insufficient evidence" (or "Unable to verify") â€” NEVER mark it "Supported" or "Contradicted" without cited external proof in evidence[].',
           '7. In evidence[], ONLY copy sourceUrl verbatim from Retrieved Sources; preserve publishedDate exactly or null if absent; never invent URLs, publishers, quotes, or dates.',
           '',
           `Original Submitted Text (${extracted.detectedName}):\n${preservedOriginalText.slice(0, 2500)}`,
@@ -1062,7 +1062,7 @@ export async function runSearchGroundedVerification(params: {
         summary:
           'Automated AI NLI reasoning encountered a temporary upstream delay, so live external sources are presented directly without an automated NLI conclusion.',
         explanation: {
-          plainVerdict: 'Unable to Verify · Live Sources Retrieved, NLI Busy',
+          plainVerdict: 'Unable to Verify Â· Live Sources Retrieved, NLI Busy',
           whyTrue: [],
           whyFalse: [],
           whySuspicious: [
@@ -1208,11 +1208,11 @@ export async function runSearchGroundedVerification(params: {
       : normalizedOverall === 'Contradicted'
         ? 'Contradicted by Live Evidence'
         : normalizedOverall === 'Partially supported'
-          ? 'Partially Supported · Mixed Findings'
+          ? 'Partially Supported Â· Mixed Findings'
           : normalizedOverall === 'Misleading or missing context'
             ? 'Misleading or Missing Context'
             : normalizedOverall === 'Unable to verify'
-              ? 'Unable to Verify · Live Search Unavailable'
+              ? 'Unable to Verify Â· Live Search Unavailable'
               : 'Insufficient Evidence Found';
 
   let finalSupportLevel = extracted.supportLevel;
@@ -1935,7 +1935,7 @@ CRITICAL CLASSIFICATION & ANALYSIS RULES:
                   ? `Reference ASR pass output (verify directly against audio): "${rawTranscribeHint.slice(0, 2000)}"`
                   : '',
                 `Classify "audioCategory" strictly as "speech", "music", "mixed", "silence_or_tone", or "unknown".`,
-                `If the recording contains intelligible human speech, set hasSpeech=true, transcribe it accurately in its original language broken into short timestamped segments ("MM:SS"), and provide 1-3 brief observations in ${targetLang} about clarity, splicing, background sound changes, or audio quality. CRITICAL RULE: If the audio is silent, noise-only, music-only without intelligible lyrics/speech, or tone-only, set hasSpeech=false, fullTranscript="", and segments=[] — NEVER invent dialogue. Also NEVER claim that speech clarity or recognizing a voice proves the recording is authentic.`,
+                `If the recording contains intelligible human speech, set hasSpeech=true, transcribe it accurately in its original language broken into short timestamped segments ("MM:SS"), and provide 1-3 brief observations in ${targetLang} about clarity, splicing, background sound changes, or audio quality. CRITICAL RULE: If the audio is silent, noise-only, music-only without intelligible lyrics/speech, or tone-only, set hasSpeech=false, fullTranscript="", and segments=[] â€” NEVER invent dialogue. Also NEVER claim that speech clarity or recognizing a voice proves the recording is authentic.`,
               ]
                 .filter(Boolean)
                 .join('\n'),
@@ -2062,3 +2062,4 @@ CRITICAL CLASSIFICATION & ANALYSIS RULES:
     };
   }
 }
+
