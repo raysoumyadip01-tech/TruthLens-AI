@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>TruthLens – Verify Reality</title>
+    <meta
+      name="description"
+      content="Verify images, videos, audio recordings, and news claims with clear evidence and source links."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TruthLens" />
+    <meta property="og:title" content="TruthLens – Verify Reality" />
+    <meta
+      property="og:description"
+      content="Verify images, videos, audio recordings, and news claims with clear evidence and source links."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TruthLens – Verify Reality" />
+    <meta
+      name="twitter:description"
+      content="Verify images, videos, audio recordings, and news claims with clear evidence and source links."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "TruthLens",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "All",
+        "description": "Multimodal misinformation and media authenticity platform for verifying images, videos, audio, and claims."
+      }
+    </script>
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('truthlens_theme') || 'light-professional';
+          var resolved = pref;
+          if (pref === 'system') {
+            resolved = window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark-forensic'
+              : 'light-professional';
+          }
+          document.documentElement.setAttribute('data-theme', resolved);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light-professional');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

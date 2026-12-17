@@ -1,0 +1,6 @@
+{
+  "name": "TruthLens AI",
+  "description": "Investigate. Verify. Explain. Protect. Multimodal misinformation verification and media authenticity analysis platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
